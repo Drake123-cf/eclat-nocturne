@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉCLAT NOCTURNE - Billetterie | Première édition</title>
+    <style>
+        :root {
+            --noir: #0a0a0a;
+            --anthracite: #1a1a1a;
+            --orange: #ff6b35;
+            --orange-hover: #e55a2b;
+            --blanc: #ffffff;
+            --gris-clair: #e0e0e0;
+            --gris: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            background-color: var(--noir);
+            color: var(--blanc);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(rgba(10,10,10,0.9), transparent);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+
+        .header-scroll {
+            background: var(--anthracite);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--blanc);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--blanc);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--orange);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gris-clair);
+        }
+
+        .hero-date {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: var(--orange);
+            color: var(--blanc);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255,107,53,0.3);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--blanc);
+        }
+
+        .section-title span {
+            color: var(--orange);
+        }
+
+        /* ABOUT */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            background: var(--anthracite);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .feature i {
+            font-size: 2rem;
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+
+        /* TICKETS */
+        .tickets-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .ticket-card {
+            background: var(--anthracite);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--orange);
+        }
+
+        .ticket-card.featured {
+            border-color: var(--orange);
+            position: relative;
+        }
+
+        .badge {
+            background: var(--orange);
+            color: var(--blanc);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: var(--orange);
+            margin: 1rem 0;
+        }
+
+        .offer {
+            background: rgba(255,107,53,0.1);
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            border-left: 3px solid var(--orange);
+        }
+
+        /* PROGRAM */
+        .program-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .time-slot {
+            background: var(--anthracite);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid var(--orange);
+        }
+
+        .time {
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        /* LOCATION */
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        #map {
+            height: 400px;
+            background: var(--anthracite);
+            border-radius: 10px;
+        }
+
+        .info-card {
+            background: var(--anthracite);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .info-item {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* PAYMENT */
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .payment-method {
+            background: var(--anthracite);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .whatsapp-guide {
+            background: var(--anthracite);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .step-number {
+            background: var(--orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 1rem 0;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-button:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--anthracite);
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--blanc);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--orange);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">ÉCLAT<span>NOCTURNE</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#billets">Billets</a></li>
+                    <li><a href="#programme">Programme</a></li>
+                    <li><a href="#lieu">Lieu</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>ÉCLAT NOCTURNE</h1>
+            <div class="hero-subtitle">Soirée inoubliable à Abengourou</div>
+            <div class="hero-date">25 décembre 2025, de 1H à l'aube</div>
+            <a href="#billets" class="cta-button">Acheter vos billets</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">À propos de <span>l'événement</span></h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Plongez dans l'expérience ultime de fête nocturne ! ÉCLAT NOCTURNE réinvente la nuit ivoirienne avec une ambiance électrisante, des DJ sets exclusifs et une production visuelle à couper le souffle.</p>
+                <p>Première édition exceptionnelle pour les 18-28 ans cherchant l'authenticité et l'émotion pure.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-mask"></i>
+                        <h4>Ambiance Masquée</h4>
+                        <p>Dress code mystère</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-music"></i>
+                        <h4>DJ Sets Exclusifs</h4>
+                        <p>Meilleurs DJs de Côte d'Ivoire</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-cocktail"></i>
+                        <h4>Bar Premium</h4>
+                        <p>Cocktails signature</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-theater-masks"></i>
+                        <h4>After-party</h4>
+                        <p>Jusqu'au lever du soleil</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-4.0.3" alt="Ambiance nocturne" style="width:100%; border-radius:10px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKETS SECTION -->
+    <section id="billets">
+        <h2 class="section-title">Billets & <span>Tarifs</span></h2>
+        <div class="tickets-container">
+            <div class="ticket-card">
+                <h3>STANDARD</h3>
+                <div class="price">3 000 FCFA</div>
+                <p>Entrée simple</p>
+                <p>Accès à toutes les zones</p>
+                <p>2 shots offerts</p>
+                <button class="cta-button" onclick="selectTicket('standard')">Acheter</button>
+            </div>
+
+            <div class="ticket-card featured">
+                <div class="badge">POPULAIRE</div>
+                <h3>DUO</h3>
+                <div class="price">5 000 FCFA</div>
+                <p>Entrée pour 2 personnes</p>
+                <p>Accès prioritaire</p>
+                <p>4 shots offerts</p>
+                <button class="cta-button" onclick="selectTicket('duo')">Acheter</button>
+            </div>
+
+            <div class="ticket-card">
+                <h3>VIP</h3>
+                <div class="price">25 000 FCFA</div>
+                <p>Accès zone VIP exclusive</p>
+                <p>Service dédié</p>
+                <p>Shots inclus</p>
+                <button class="cta-button" onclick="selectTicket('vip')">Acheter</button>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem; color: var(--gris-clair);">
+            <p><em>Les prix incluent déjà les shots offerts</em></p>
+        </div>
+    </section>
+
+    <!-- PROGRAM SECTION -->
+    <section id="programme">
+        <h2 class="section-title">Programme de <span>la Soirée</span></h2>
+        <div class="program-timeline">
+            <div class="time-slot">
+                <h4>Deep Vibe</h4>
+                <p>Ambiance lounge et détente</p>
+            </div>
+            <div class="time-slot">
+                <h4>Chill Out</h4>
+                <p>Musique relaxante et conversations</p>
+            </div>
+            <div class="time-slot">
+                <h4>Ambiance DJ</h4>
+                <p>Sets musicaux énergiques</p>
+            </div>
+            <div class="time-slot">
+                <h4>Jeux Concours</h4>
+                <p>Animations et prix à gagner</p>
+            </div>
+            <div class="time-slot">
+                <h4>Trend Lab</h4>
+                <p>Découverte des dernières tendances</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section id="lieu">
+        <h2 class="section-title">Lieu & <span>Accès</span></h2>
+        <div class="location-content">
+            <div class="info-card">
+                <h3>Informations pratiques</h3>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt" style="color: var(--orange);"></i>
+                    <div>
+                        <strong>Lieu :</strong><br>
+                        Espace QG – Plateau, Abengourou
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-bus" style="color: var(--orange);"></i>
+                    <div>
+                        <strong>Navettes :</strong><br>
+                        Départ toutes les 30min depuis le centre-ville
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-car" style="color: var(--orange);"></i>
+                    <div>
+                        <strong>Parking :</strong><br>
+                        Stationnement sécurisé gratuit
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-mask" style="color: var(--orange);"></i>
+                    <div>
+                        <strong>Dress code :</strong><br>
+                        Masque élégant requis - Thème mystère
+                    </div>
+                </div>
+            </div>
+
+            <div id="map">
+                <!-- Intégration Google Maps -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3978.234567890123!2d-3.481485!3d6.729583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNDMnNDYuNSJOIDPCsDI4JzUzLjQiVw!5e0!3m2!1sfr!2sci!4v1234567890" 
+                        width="100%" height="100%" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAYMENT SECTION -->
+    <section id="paiement" style="background: var(--anthracite);">
+        <h2 class="section-title">Paiement <span>Sécurisé</span></h2>
+        
+        <div class="payment-methods">
+            <div class="payment-method">
+                <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--orange);"></i>
+                <div>
+                    <h4>Wave</h4>
+                    <p>Paiement instantané</p>
+                </div>
+            </div>
+            <div class="payment-method">
+                <i class="fas fa-sim-card" style="font-size: 2rem; color: #ff6600;"></i>
+                <div>
+                    <h4>Orange Money</h4>
+                    <p>Simple et rapide</p>
+                </div>
+            </div>
+            <div class="payment-method">
+                <i class="fas fa-signal" style="font-size: 2rem; color: #00aaff;"></i>
+                <div>
+                    <h4>Moov Money</h4>
+                    <p>Transaction sécurisée</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="whatsapp-guide">
+            <h3 style="text-align: center; color: var(--orange); margin-bottom: 1.5rem;">Achetez vos billets via WhatsApp</h3>
+            
+            <!-- NOUVEAU LIEN WHATSAPP AVEC STYLE ALIGNÉ ET COLORÉ -->
+            <div style="text-align: center; margin: 1.5rem 0;">
+                <a href="https://wa.me/2250142305070?text=Bonjour%20Wilfried%2C%20je%20souhaite%20réserver%20ou%20avoir%20plus%20d’infos%20sur%20ÉCLAT%20NOCTURNE%20!" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #075E54; font-weight: bold;">
+                   <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+                        width="40" 
+                        height="40" 
+                        alt="WhatsApp">
+                   Contactez-nous sur WhatsApp
+                </a>
+            </div>
+            
+            <div style="text-align: center; margin: 1.5rem 0;">
+                <h4>Pour acheter vos tickets :</h4>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p>Cliquez sur le bouton WhatsApp</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p>Envoyez le message automatique indiquant le type de ticket</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p>Vous recevrez une notification sur WhatsApp pour confirmer votre paiement</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <p>Une fois validé, vous recevrez un email avec votre QR code de ticket</p>
+                </div>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem;">
+                <h4 style="color: var(--orange); margin-bottom: 1rem;">Exemple de message automatique :</h4>
+                <p style="font-style: italic; color: var(--gris-clair);">
+                    "Bonjour, je souhaite acheter 1 ticket standard pour ÉCLAT NOCTURNE le 25 décembre 2025."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Contact & <span>Organisateur</span></h2>
+        
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h3 style="color: var(--orange); margin-bottom: 1rem;">TJBFW Event</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                <div>
+                    <i class="fas fa-phone" style="color: var(--orange); margin-right: 1rem;"></i>
+                    <strong>+225 07 12 76 39 06</strong>
+                </div>
+                <div>
+                    <i class="fas fa-phone" style="color: var(--orange); margin-right: 1rem;"></i>
+                    <strong>+225 01 42 55 20 44</strong>
+                </div>
+                <div>
+                    <i class="fas fa-envelope" style="color: var(--orange); margin-right: 1rem;"></i>
+                    <strong>drakew385@gmail.com</strong>
+                </div>
+            </div>
+
+            <p style="color: var(--gris-clair); margin-bottom: 1.5rem;">Option utilisateur pour contact ou questions.</p>
+
+            <div class="social-links" style="justify-content: center;">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ÉCLAT NOCTURNE</h3>
+                <p>Première édition<br>25 décembre 2025<br>Abengourou</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>LIENS RAPIDES</h3>
+                <ul style="list-style: none;">
+                    <li><a href="#accueil" style="color: var(--gris-clair); text-decoration: none;">Accueil</a></li>
+                    <li><a href="#billets" style="color: var(--gris-clair); text-decoration: none;">Billets</a></li>
+                    <li><a href="#programme" style="color: var(--gris-clair); text-decoration: none;">Programme</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>INFORMATIONS</h3>
+                <ul style="list-style: none;">
+                    <li><a href="#" style="color: var(--gris-clair); text-decoration: none;">Mentions légales</a></li>
+                    <li><a href="#" style="color: var(--gris-clair); text-decoration: none;">Conditions de vente</a></li>
+                    <li><a href="#" style="color: var(--gris-clair); text-decoration: none;">Politique de confidentialité</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>NEWSLETTER</h3>
+                <p>Restez informé des prochains événements</p>
+                <input type="email" placeholder="Votre email" style="padding: 0.5rem; border: none; border-radius: 5px; width: 100%; margin: 0.5rem 0;">
+                <button class="cta-button" style="padding: 0.5rem 1rem;">S'abonner</button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--gris);">
+            <p>&copy; 2025 TJBFW Event - ÉCLAT NOCTURNE. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('header-scroll');
+            } else {
+                header.classList.remove('header-scroll');
+            }
+        });
+
+        // Ticket selection avec WhatsApp
+        function selectTicket(type) {
+            const tickets = {
+                'standard': { price: 3000, name: 'STANDARD' },
+                'duo': { price: 5000, name: 'DUO' },
+                'vip': { price: 25000, name: 'VIP' }
+            };
+            
+            const ticket = tickets[type];
+            
+            const message = `Bonjour, je souhaite acheter 1 ticket ${ticket.name} pour ÉCLAT NOCTURNE le 25 décembre 2025.`;
+
+            window.open(`https://wa.me/2250142305070?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
